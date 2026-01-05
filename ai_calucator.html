@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Calculator</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Segoe UI', Arial;
+
+  /* BEAUTIFUL BACKGROUND IMAGE */
+  background-image:
+    linear-gradient(rgba(20,20,40,0.75), rgba(20,20,40,0.75)),
+    url("https://images.unsplash.com/photo-1517433456452-f9633a875f6f");
+  background-size:cover;
+  background-position:center;
+}
+
+.calculator{
+  width:320px;
+  background:linear-gradient(145deg,#1f1f2e,#2c2c44);
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 0 40px rgba(0,0,0,0.8);
+}
+
+.display{
+  width:100%;
+  height:65px;
+  background:linear-gradient(90deg,#000,#1a1a1a);
+  color:#00ffd5;
+  font-size:24px;
+  text-align:right;
+  padding:12px;
+  box-sizing:border-box;
+  border-radius:10px;
+  margin-bottom:12px;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+
+button{
+  padding:15px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  background:linear-gradient(145deg,#3a3a55,#2a2a3d);
+  color:white;
+  box-shadow:0 4px 8px rgba(0,0,0,0.5);
+}
+
+button:hover{
+  background:linear-gradient(145deg,#4b4b6b,#34344d);
+}
+
+.equal{
+  background:linear-gradient(145deg,#00c853,#00a843);
+  color:black;
+  font-weight:bold;
+}
+
+.clear{
+  background:linear-gradient(145deg,#ff5252,#e53935);
+}
+
+.ai-box{
+  margin-top:12px;
+  color:#00ffd5;
+  font-size:13px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <div class="display" id="display">0</div>
+
+  <div class="buttons">
+    <button class="clear" onclick="clearAll()">C</button>
+    <button onclick="append('%')">%</button>
+    <button onclick="append('/')">÷</button>
+    <button onclick="append('*')">×</button>
+
+    <button onclick="append('7')">7</button>
+    <button onclick="append('8')">8</button>
+    <button onclick="append('9')">9</button>
+    <button onclick="append('-')">−</button>
+
+    <button onclick="append('4')">4</button>
+    <button onclick="append('5')">5</button>
+    <button onclick="append('6')">6</button>
+    <button onclick="append('+')">+</button>
+
+    <button onclick="append('1')">1</button>
+    <button onclick="append('2')">2</button>
+    <button onclick="append('3')">3</button>
+    <button class="equal" onclick="calculate()">=</button>
+
+    <button onclick="append('0')" style="grid-column:span 2;">0</button>
+    <button onclick="append('.')">.</button>
+  </div>
+
+  <div class="ai-box" id="aiText">🤖 AI Ready</div>
+</div>
+
+<script>
+let display=document.getElementById("display");
+let aiText=document.getElementById("aiText");
+
+function append(val){
+  if(display.innerText==="0"){
+    display.innerText=val;
+  }else{
+    display.innerText+=val;
+  }
+  aiHint();
+}
+
+function clearAll(){
+  display.innerText="0";
+  aiText.innerText="🤖 Cleared";
+}
+
+function calculate(){
+  try{
+    let result=eval(display.innerText);
+    display.innerText=result;
+    aiText.innerText="🤖 Smart Result Ready";
+  }catch{
+    display.innerText="Error";
+    aiText.innerText="🤖 Invalid Input";
+  }
+}
+
+function aiHint(){
+  if(display.innerText.includes("/0")){
+    aiText.innerText="⚠️ AI Alert: Division by Zero";
+  }else if(display.innerText.length>15){
+    aiText.innerText="🤖 Long Expression";
+  }else{
+    aiText.innerText="🤖 Ready";
+  }
+}
+</script>
+
+</body>
+</html>

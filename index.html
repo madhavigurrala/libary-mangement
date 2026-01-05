@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+    }
+
+    .game-container {
+      background: #1f1f2e;
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    .score-board {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .choices {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    .choice {
+      background: #2f2f44;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .choice:hover {
+      transform: scale(1.1);
+      background: #44446a;
+    }
+
+    .result {
+      font-size: 18px;
+      margin: 15px 0;
+      min-height: 24px;
+    }
+
+    .details {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .reset-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff7675;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background: #ff4d4d;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Rock Paper Scissors</h1>
+
+    <div class="score-board">
+      <div>You: <span id="userScore">0</span></div>
+      <div>Computer: <span id="compScore">0</span></div>
+    </div>
+
+    <div class="choices">
+      <button class="choice" onclick="playGame('Rock')">🪨 Rock</button>
+      <button class="choice" onclick="playGame('Paper')">📄 Paper</button>
+      <button class="choice" onclick="playGame('Scissors')">✂️ Scissors</button>
+    </div>
+
+    <div class="result" id="resultText">Choose your move</div>
+    <div class="details" id="detailText"></div>
+
+    <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+  </div>
+
+  <script>
+    let userScore = 0;
+    let compScore = 0;
+
+    function playGame(userChoice) {
+      const choices = ['Rock', 'Paper', 'Scissors'];
+      const compChoice = choices[Math.floor(Math.random() * 3)];
+
+      let result = '';
+
+      if (userChoice === compChoice) {
+        result = "It's a Draw 🤝";
+      } else if (
+        (userChoice === 'Rock' && compChoice === 'Scissors') ||
+        (userChoice === 'Paper' && compChoice === 'Rock') ||
+        (userChoice === 'Scissors' && compChoice === 'Paper')
+      ) {
+        result = 'You Win 🎉';
+        userScore++;
+      } else {
+        result = 'You Lose 😢';
+        compScore++;
+      }
+
+      document.getElementById('resultText').innerText = result;
+      document.getElementById('detailText').innerText = `You chose ${userChoice} | Computer chose ${compChoice}`;
+      document.getElementById('userScore').innerText = userScore;
+      document.getElementById('compScore').innerText = compScore;
+    }
+
+    function resetGame() {
+      userScore = 0;
+      compScore = 0;
+      document.getElementById('userScore').innerText = 0;
+      document.getElementById('compScore').innerText = 0;
+      document.getElementById('resultText').innerText = 'Choose your move';
+      document.getElementById('detailText').innerText = '';
+    }
+  </script>
+</body>
+</html>

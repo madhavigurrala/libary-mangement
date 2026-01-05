@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Transaction System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+
+            /* MONEY / CASH BACKGROUND IMAGE */
+            background-image:
+            linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+            url("https://images.unsplash.com/photo-1604594849809-dfedbc827105");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .atm-box {
+            width: 420px;
+            margin: 60px auto;
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px black;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1b5e20;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        button {
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .login { background-color: #2e7d32; }
+        .deposit { background-color: #388e3c; }
+        .withdraw { background-color: #c62828; }
+        .balance { background-color: #455a64; }
+        .logout { background-color: #6a1b9a; }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #e8f5e9;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="atm-box" id="loginBox">
+    <h1>🏧 ATM Login</h1>
+    <input type="password" id="pin" placeholder="Enter PIN">
+    <button class="login" onclick="login()">Login</button>
+</div>
+
+<!-- ATM DASHBOARD -->
+<div class="atm-box hidden" id="atmBox">
+    <h1>ATM Dashboard</h1>
+
+    <p><b>Balance:</b> ₹ <span id="balance">10000</span></p>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+
+    <button class="deposit" onclick="deposit()">Deposit</button>
+    <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    <button class="balance" onclick="checkBalance()">Check Balance</button>
+    <button class="logout" onclick="logout()">Logout</button>
+
+    <h3>Transaction History</h3>
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Balance</th>
+        </tr>
+        <tbody id="history"></tbody>
+    </table>
+</div>
+
+<script>
+    let correctPin = "1234";
+    let balance = 10000;
+
+    function login() {
+        let pin = document.getElementById("pin").value;
+
+        if (pin === correctPin) {
+            document.getElementById("loginBox").classList.add("hidden");
+            document.getElementById("atmBox").classList.remove("hidden");
+        } else {
+            alert("Wrong PIN");
+        }
+    }
+
+    function deposit() {
+        let amt = parseInt(document.getElementById("amount").value);
+
+        if (amt <= 0 || isNaN(amt)) {
+            alert("Enter valid amount");
+            return;
+        }
+
+        balance += amt;
+        updateHistory("Deposit", amt);
+    }
+
+    function withdraw() {
+        let amt = parseInt(document.getElementById("amount").value);
+
+        if (amt <= 0 || isNaN(amt)) {
+            alert("Enter valid amount");
+            return;
+        }
+
+        if (amt > balance) {
+            alert("Insufficient balance");
+            return;
+        }
+
+        balance -= amt;
+        updateHistory("Withdraw", amt);
+    }
+
+    function checkBalance() {
+        alert("Your balance is ₹" + balance);
+    }
+
+    function updateHistory(type, amt) {
+        document.getElementById("balance").innerText = balance;
+
+        let row = `<tr>
+            <td>${type}</td>
+            <td>₹${amt}</td>
+            <td>₹${balance}</td>
+        </tr>`;
+
+        document.getElementById("history").innerHTML += row;
+        document.getElementById("amount").value = "";
+    }
+
+    function logout() {
+        document.getElementById("atmBox").classList.add("hidden");
+        document.getElementById("loginBox").classList.remove("hidden");
+        document.getElementById("pin").value = "";
+    }
+</script>
+
+</body>
+</html>

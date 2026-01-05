@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Color Game</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+  text-align:center;
+  color:white;
+}
+
+h1{margin-top:15px}
+
+#info{
+  font-size:20px;
+  margin:10px;
+  color:#ffd700;
+}
+
+#timer{
+  font-size:22px;
+  color:#ff5252;
+}
+
+#game{
+  display:grid;
+  grid-template-columns:repeat(3,90px);
+  gap:15px;
+  justify-content:center;
+  margin-top:20px;
+}
+
+.color-box{
+  width:90px;
+  height:90px;
+  border-radius:15px;
+  cursor:pointer;
+  border:3px solid white;
+}
+
+#msg{
+  margin-top:15px;
+  font-size:20px;
+  color:#00e676;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎨 Color Game</h1>
+<div id="info">
+  Level: <span id="level">1</span> |
+  Click: <span id="target"></span>
+</div>
+<div id="timer">Time: 5</div>
+
+<div id="game"></div>
+<div id="msg"></div>
+
+<audio id="winSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script>
+const allColors=[
+ "red","green","blue","yellow","orange",
+ "purple","pink","cyan","lime","teal"
+];
+
+let level=1;
+let time=5;
+let timer;
+let targetColor="";
+
+function startLevel(){
+  clearInterval(timer);
+  document.getElementById("level").innerText=level;
+  document.getElementById("msg").innerText="";
+
+  // 🔹 level increase ayite time reduce
+  time=Math.max(2,6-level);
+  document.getElementById("timer").innerText="Time: "+time;
+
+  // 🔹 level ki taggattu colors
+  let count=Math.min(3+level,6);
+  let colors=shuffle([...allColors]).slice(0,count);
+
+  targetColor=colors[Math.floor(Math.random()*colors.length)];
+  document.getElementById("target").innerText=targetColor.toUpperCase();
+
+  createBoxes(colors);
+  startTimer();
+}
+
+function startTimer(){
+  timer=setInterval(()=>{
+    time--;
+    document.getElementById("timer").innerText="Time: "+time;
+    if(time<=0){
+      clearInterval(timer);
+      level++;
+      startLevel();
+    }
+  },1000);
+}
+
+function createBoxes(colors){
+  const game=document.getElementById("game");
+  game.innerHTML="";
+  colors.forEach(c=>{
+    let box=document.createElement("div");
+    box.className="color-box";
+    box.style.background=c;
+    box.onclick=()=>checkColor(c);
+    game.appendChild(box);
+  });
+}
+
+function checkColor(c){
+  if(c===targetColor){
+    document.getElementById("msg").innerText="🎉 Correct!";
+    document.getElementById("winSound").play();
+    clearInterval(timer);
+    level++;
+    setTimeout(startLevel,500);
+  }
+}
+
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+startLevel();
+</script>
+
+</body>
+</html>
